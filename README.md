@@ -8,7 +8,7 @@ YouTube video), and FretSync lines every bar of the tab up with the music, so th
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # static site in dist/; host it anywhere (Netlify, GitHub Pages, …)
+npm run build      # static site in dist/; pushes to main deploy to GitHub Pages automatically
 npm test           # auto-sync accuracy tests
 ```
 

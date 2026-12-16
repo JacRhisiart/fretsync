@@ -74,8 +74,8 @@ async function showLibrary() {
 
 async function loadDemo() {
   const [tab, wav] = await Promise.all([
-    fetch('demo/midnight-engine.alphatex').then((r) => r.arrayBuffer()),
-    fetch('demo/midnight-engine.wav').then((r) => r.blob()),
+    fetch(`${import.meta.env.BASE_URL}demo/midnight-engine.alphatex`).then((r) => r.arrayBuffer()),
+    fetch(`${import.meta.env.BASE_URL}demo/midnight-engine.wav`).then((r) => r.blob()),
   ]);
   const existing = await getSong('demo');
   await putSong({
@@ -210,11 +210,11 @@ async function showPlayer(id) {
 
   const viewport = $('#viewport');
   const api = new alphaTab.AlphaTabApi($('#at'), {
-    core: { fontDirectory: '/font/' },
+    core: { fontDirectory: `${import.meta.env.BASE_URL}font/` },
     display: { scale: 1, staveProfile: alphaTab.StaveProfile.Tab, layoutMode: alphaTab.LayoutMode.Page },
     player: {
       playerMode: alphaTab.PlayerMode.EnabledExternalMedia,
-      soundFont: '/soundfont/sonivox.sf2',
+      soundFont: `${import.meta.env.BASE_URL}soundfont/sonivox.sf2`,
       scrollElement: viewport,
       enableCursor: true,
       enableAnimatedBeatCursor: true,
