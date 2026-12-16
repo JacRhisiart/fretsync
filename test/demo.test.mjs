@@ -1,0 +1,15 @@
+import * as at from '@coderline/alphatab';
+import fs from 'node:fs';
+import { buildTimeline, onsetEnvelope, autoSync } from '../src/sync.js';
+const tex = fs.readFileSync('public/demo/midnight-engine.alphatex', 'utf8');
+const score = at.importer.ScoreLoader.loadAlphaTex(tex, new at.Settings());
+const wav = fs.readFileSync('public/demo/midnight-engine.wav');
+const sr = wav.readUInt32LE(24), n = wav.readUInt32LE(40) / 2;
+const mono = new Float32Array(n); for (let i = 0; i < n; i++) mono[i] = wav.readInt16LE(44 + i * 2) / 32768;
+const truth = JSON.parse(fs.readFileSync('test/demo-truth.json', 'utf8'));
+const res = autoSync(buildTimeline(at, score), onsetEnvelope(mono, sr));
+const errs = res.points.map((p, i) => p.millisecondOffset - truth[i].ms);
+console.log('confidence', res.confidence.toFixed(2), 'errors(ms):', errs.join(' '));
+const mean = errs.reduce((a, b) => a + Math.abs(b), 0) / errs.length;
+console.log('mean', mean.toFixed(1), 'max', Math.max(...errs.map(Math.abs)));
+if (mean > 20 || Math.max(...errs.map(Math.abs)) > 60) { console.error('FAIL'); process.exit(1); } console.log('PASS');

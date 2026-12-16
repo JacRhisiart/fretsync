@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FretSync</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f5a524'/><path d='M8 9h16M8 14h16M8 19h16M8 24h16' stroke='%23111' stroke-width='1.6'/><circle cx='13' cy='14' r='3' fill='%23111'/><circle cx='19' cy='19' r='3' fill='%23111'/></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand"><span class="logo" aria-hidden="true"></span>FretSync</a>
+    <div id="song-head"></div>
+    <a href="#/" class="nav-link">Library</a>
+  </header>
+  <main id="view"></main>
+
+  <dialog id="add-dialog">
+    <form method="dialog">
+      <h2>Add a song</h2>
+      <label class="field">
+        <span>Tab file</span>
+        <input type="file" name="tab" accept=".gp,.gp3,.gp4,.gp5,.gpx,.gp7,.xml,.musicxml,.mxl,.cap,.tex,.alphatex" required>
+        <small class="muted">Guitar Pro (.gp, .gp3–.gp7, .gpx), MusicXML or alphaTex.</small>
+      </label>
+      <fieldset class="field">
+        <legend>The music</legend>
+        <label class="check"><input type="radio" name="source" value="audio" checked> An audio file of the recording</label>
+        <label class="check"><input type="radio" name="source" value="youtube"> A YouTube video</label>
+      </fieldset>
+      <label class="field" id="src-audio">
+        <span>Audio file</span>
+        <input type="file" name="audio" accept="audio/*">
+        <small class="muted">MP3, M4A, WAV, FLAC or OGG. Stored only in this browser. It'll be auto-synced when the song opens.</small>
+      </label>
+      <label class="field" id="src-youtube" hidden>
+        <span>YouTube link</span>
+        <input type="url" name="youtube" placeholder="https://www.youtube.com/watch?v=…">
+      </label>
+      <p id="add-error" class="error" role="alert"></p>
+      <div class="row end">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" value="add">Add song</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
